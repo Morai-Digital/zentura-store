@@ -13,8 +13,7 @@ export default function ShopGrid({ products }) {
   return (
     <section className="collection page">
       <div className="section-head">
-        <h1>All items</h1>
-        <p className="mono">{list.length} {list.length === 1 ? 'item' : 'items'}</p>
+        <div><p className="eyebrow">{list.length} {list.length === 1 ? 'item' : 'items'}</p><h1>All items</h1></div>
         <div className="filters">
           <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="">All categories</option>

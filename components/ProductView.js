@@ -2,10 +2,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Price from './Price';
 import { useCart } from './Cart';
-import { priceOf } from '@/lib/format';
+import { money, priceOf } from '@/lib/format';
 
 export default function ProductView({ product }) {
-  const { add } = useCart();
+  const { add, settings } = useCart();
   const [colorName, setColor] = useState(product.colors[0].name);
   const [size, setSize] = useState('');
   const [qty, setQty] = useState(1);
@@ -15,6 +15,8 @@ export default function ProductView({ product }) {
   const color = product.colors.find((c) => c.name === colorName) || product.colors[0];
   const images = color.images;
   const { sizeChart } = product;
+  const unit = priceOf(product, color.name).now;
+  const itemsTotal = unit * qty;
 
   useEffect(() => setIndex(0), [colorName]);
   const step = (d) => setIndex((i) => (i + d + images.length) % images.length);
@@ -47,7 +49,7 @@ export default function ProductView({ product }) {
       </div>
 
       <div className="info">
-        {product.category && <p className="mono">[ {product.category} ]</p>}
+        {product.category && <p className="eyebrow">{product.category}</p>}
         <h1>{product.name}</h1>
         <Price product={product} color={color.name} />
 
@@ -71,6 +73,12 @@ export default function ProductView({ product }) {
               {Array.from({ length: 10 }, (_, i) => <option key={i + 1}>{i + 1}</option>)}
             </select>
           </label>
+        </div>
+
+        <div className="totals" aria-live="polite">
+          <p><span>{qty} × {money(unit)}</span><span>{money(itemsTotal)}</span></p>
+          <p><span>Delivery (flat, per order)</span><span>{money(settings.deliveryFee)}</span></p>
+          <p className="grand"><span>Total</span><span>{money(itemsTotal + settings.deliveryFee)}</span></p>
         </div>
 
         {sizeChart.rows.length > 0 && <button className="btn" onClick={() => chartRef.current.showModal()}>Size chart</button>}

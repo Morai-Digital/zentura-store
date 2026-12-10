@@ -60,7 +60,7 @@ export function CartProvider({ settings, children }) {
   ].join('\n');
 
   return (
-    <CartContext.Provider value={{ add, count, setOpen }}>
+    <CartContext.Provider value={{ add, count, setOpen, settings }}>
       {children}
       {open && (
         <div className="overlay" onClick={() => setOpen(false)}>

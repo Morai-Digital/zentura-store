@@ -17,7 +17,7 @@ export default async function ProductPage({ params }) {
   const others = products.filter((p) => p.id !== product.id).slice(0, 4);
   return (
     <section className="collection page">
-      <p className="mono crumbs"><Link href="/shop">← All items</Link></p>
+      <p className="crumbs"><Link href="/shop">← All items</Link></p>
       <ProductView key={product.id} product={product} />
       {others.length > 0 && (
         <>

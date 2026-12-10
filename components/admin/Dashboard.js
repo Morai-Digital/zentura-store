@@ -42,7 +42,7 @@ export default function Dashboard({ initialProducts, initialSettings }) {
   return (
     <div className="admin">
       <header>
-        <strong>ZENTURA Admin</strong>
+        <strong><img src="/img/mark-black.png" alt="" />Zentura Admin</strong>
         <button className={tab === 'items' ? 'on' : ''} onClick={() => open('items')}>Items</button>
         <button className={tab === 'settings' ? 'on' : ''} onClick={() => open('settings')}>Store settings</button>
         <a href="/" target="_blank">View store</a>
