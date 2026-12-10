@@ -1,41 +1,45 @@
+import { Clock, Facebook, Instagram, Mail, Phone, Pin, TikTok, WhatsApp } from './Icons';
+
 export default function Footer({ settings: s }) {
-  const socials = [['Instagram', s.instagram], ['Facebook', s.facebook], ['TikTok', s.tiktok]].filter(([, url]) => url);
+  const socials = [['Instagram', s.instagram, Instagram], ['Facebook', s.facebook, Facebook], ['TikTok', s.tiktok, TikTok]].filter(([, url]) => url);
+  const tel = s.phone && `tel:${s.phone.replace(/[^\d+]/g, '')}`;
   const rows = [
-    ['WhatsApp', s.phone, `https://wa.me/${s.whatsapp}`],
-    ['Call', s.phone, s.phone && `tel:${s.phone.replace(/[^\d+]/g, '')}`],
-    ['Email', s.email, `mailto:${s.email}`],
-    ['Address', s.address],
-    ['Hours', s.hours],
-  ].filter(([, value]) => value);
+    [WhatsApp, 'WhatsApp', s.phone, `https://wa.me/${s.whatsapp}`],
+    [Phone, 'Call', s.phone, tel],
+    [Mail, 'Email', s.email, `mailto:${s.email}`],
+    [Pin, 'Address', s.address],
+    [Clock, 'Hours', s.hours],
+  ].filter(([, , value]) => value);
   return (
     <footer id="contact" className="site-footer">
       <div className="footer-brand">
-        <img src="/img/wordmark-white.png" alt="Zentura" />
-        <p className="mono">Wear your story</p>
-        <p className="footer-about">{s.about}</p>
+        <div className="brand">
+          <img className="brand-mark" src="/img/mark-black.png" alt="" />
+          <img className="brand-word" src="/img/wordmark-black.png" alt="Zentura" />
+        </div>
+        <p>{s.about}</p>
+        <div className="socials">
+          <a href={`https://wa.me/${s.whatsapp}`} aria-label="WhatsApp"><WhatsApp /></a>
+          {socials.map(([name, url, Icon]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}><Icon /></a>)}
+        </div>
       </div>
       <div>
         <h2>Contact</h2>
-        <dl>
-          {rows.map(([label, value, href]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{href ? <a href={href}>{value}</a> : value}</dd>
-            </div>
+        <ul>
+          {rows.map(([Icon, label, value, href]) => (
+            <li key={label}><Icon />{href ? <a href={href}>{value}</a> : <span>{value}</span>}</li>
           ))}
-        </dl>
+        </ul>
       </div>
       <div>
         <h2>Orders</h2>
-        <p>Delivery LKR {s.deliveryFee.toLocaleString('en-US')} flat per order, {s.deliveryTime}.</p>
-        <p>Bank transfer or deposit, or cash on delivery with a LKR {s.codAdvance.toLocaleString('en-US')} advance.</p>
-        {socials.length > 0 && (
-          <div className="socials">
-            {socials.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}
-          </div>
-        )}
+        <ul className="plain">
+          <li>Delivery LKR {s.deliveryFee.toLocaleString('en-US')} flat per order, {s.deliveryTime}</li>
+          <li>Bank transfer or deposit</li>
+          <li>Cash on delivery: LKR {s.codAdvance.toLocaleString('en-US')} advance</li>
+        </ul>
       </div>
-      <p className="copyright mono">© {new Date().getFullYear()} Zentura. All rights reserved.</p>
+      <p className="copyright">© {new Date().getFullYear()} Zentura. All rights reserved.</p>
     </footer>
   );
 }
